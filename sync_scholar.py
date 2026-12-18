@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 import re
 import unicodedata
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from lxml import html
 
 USER = 'igqCdz4AAAAJ'
@@ -130,6 +130,11 @@ def sync(raw, folder=HERE):
 
 
 if __name__ == '__main__':
-    with urlopen(SOURCE, timeout=35) as response:
+    request = Request(SOURCE, headers={
+        'User-Agent': 'LedmiPublications/1.0 (+https://djalilldjo.github.io/)',
+        'Accept': 'text/html',
+        'Accept-Language': 'en',
+    })
+    with urlopen(request, timeout=35) as response:
         sync(response.read())
 
